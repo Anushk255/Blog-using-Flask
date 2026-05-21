@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <article>
+    <h1>{{ post.title }}</h1>
+    <p class="text-muted">{{ post.date }} · {{ post.author }}</p>
+    <div class="mb-4">{{ post.content | safe }}</div>
+    <a class="btn btn-secondary" href="/">Back to home</a>
+  </article>
+{% endblock %}

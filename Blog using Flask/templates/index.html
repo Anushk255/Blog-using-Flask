@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="mb-4">
+    <h1 class="display-5">My Flask Blog</h1>
+    <p class="lead">A simple blog built with Flask and templates.</p>
+  </div>
+
+  <div class="row gy-3">
+    {% for post in posts %}
+      <div class="col-md-6">
+        <div class="card h-100">
+          <div class="card-body">
+            <h3 class="card-title">
+              <a href="/post/{{ post.id }}">{{ post.title }}</a>
+            </h3>
+            <p class="text-muted mb-1">{{ post.date }} · {{ post.author }}</p>
+            <p class="card-text">{{ post.summary }}</p>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% endblock %}
